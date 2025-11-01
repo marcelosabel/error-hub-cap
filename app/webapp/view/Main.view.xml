@@ -1,0 +1,170 @@
+<mvc:View
+    controllerName="errorhub.ui.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <App>
+        <Page title="Error Hub - Gerenciamento de Erros">
+            <headerContent>
+                <Button icon="sap-icon://refresh" press=".onRefresh" tooltip="Atualizar lista" />
+                <ToggleButton 
+                    icon="sap-icon://filter" 
+                    text="Apenas Ativos" 
+                    press=".onShowActiveOnly" 
+                    tooltip="Filtrar apenas erros não resolvidos" />
+            </headerContent>
+            
+            <Table 
+                id="errorsTable" 
+                items="{/Errors}" 
+                mode="SingleSelectMaster"
+                growing="true"
+                growingThreshold="20">
+                
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Lista de Erros" />
+                        <ToolbarSpacer />
+                        <SearchField 
+                            width="15rem" 
+                            placeholder="Buscar..." 
+                            search=".onSearch" />
+                    </OverflowToolbar>
+                </headerToolbar>
+                
+                <columns>
+                    <Column width="8rem">
+                        <Text text="Status" />
+                    </Column>
+                    <Column width="6rem">
+                        <Text text="Prioridade" />
+                    </Column>
+                    <Column width="10rem">
+                        <Text text="Sistema" />
+                    </Column>
+                    <Column width="12rem">
+                        <Text text="iFlow" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Endpoint" />
+                    </Column>
+                    <Column width="5rem">
+                        <Text text="HTTP" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Mensagem" />
+                    </Column>
+                    <Column width="6rem" hAlign="Center">
+                        <Text text="Retries" />
+                    </Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true" width="20rem">
+                        <Text text="Payload Preview" />
+                    </Column>
+                    <Column width="10rem">
+                        <Text text="Data" />
+                    </Column>
+                    <Column width="12rem" hAlign="End">
+                        <Text text="Ações" />
+                    </Column>
+                </columns>
+                
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <!-- Status com cor -->
+                            <ObjectStatus 
+                                text="{status}" 
+                                state="{= ${status} === 'RESOLVED' ? 'Success' : 
+                                        ${status} === 'NEW' ? 'Warning' : 
+                                        ${status} === 'RETRY_FAILED' ? 'Error' : 
+                                        'Information' }" />
+                            
+                            <!-- Prioridade -->
+                            <ObjectStatus 
+                                text="{priority}" 
+                                state="{= ${priority} === 'HIGH' ? 'Error' : 
+                                        ${priority} === 'MEDIUM' ? 'Warning' : 
+                                        'None' }" />
+                            
+                            <!-- Sistema origem -->
+                            <Text text="{sourceSystem}" />
+                            
+                            <!-- iFlow -->
+                            <Text text="{iflow}" />
+                            
+                            <!-- Endpoint -->
+                            <Text 
+                                text="{endpoint}" 
+                                maxLines="2" 
+                                wrapping="true" />
+                            
+                            <!-- HTTP Status -->
+                            <ObjectNumber 
+                                number="{httpStatus}" 
+                                state="{= ${httpStatus} >= 500 ? 'Error' : 
+                                        ${httpStatus} >= 400 ? 'Warning' : 
+                                        'Success' }" />
+                            
+                            <!-- Short Message -->
+                            <Text 
+                                text="{shortMessage}" 
+                                maxLines="3" 
+                                wrapping="true" />
+                            
+                            <!-- Retry Count -->
+                            <HBox alignItems="Center" justifyContent="Center">
+                                <Text text="{retryCount}" />
+                                <Text text="/" />
+                                <Text text="{maxRetries}" />
+                            </HBox>
+                            
+                            <!-- Payload Preview editável -->
+                            <TextArea 
+                                value="{payloadPreview}" 
+                                rows="4" 
+                                width="100%" 
+                                placeholder="Payload..." 
+                                change=".onPayloadChange"
+                                growing="true"
+                                growingMaxLines="10" />
+                            
+                            <!-- Data de criação -->
+                            <VBox>
+                                <Text text="{path: 'createdAt', type: 'sap.ui.model.type.DateTime', formatOptions: {pattern: 'dd/MM/yyyy'}}" />
+                                <Text text="{path: 'createdAt', type: 'sap.ui.model.type.DateTime', formatOptions: {pattern: 'HH:mm:ss'}}" />
+                            </VBox>
+                            
+                            <!-- Ações -->
+                            <HBox justifyContent="End">
+                                <Button 
+                                    icon="sap-icon://refresh" 
+                                    type="Emphasized"
+                                    press=".onRetry" 
+                                    tooltip="Reprocessar"
+                                    enabled="{= ${status} !== 'RESOLVED' &amp;&amp; ${retryCount} &lt; ${maxRetries} }" />
+                                <Button 
+                                    icon="sap-icon://accept" 
+                                    type="Accept"
+                                    press=".onResolve" 
+                                    tooltip="Resolver"
+                                    enabled="{= ${status} !== 'RESOLVED' }" />
+                                <Button 
+                                    icon="sap-icon://user-edit" 
+                                    type="Transparent"
+                                    press=".onAssign" 
+                                    tooltip="Atribuir"
+                                    enabled="{= ${status} !== 'RESOLVED' }" />
+                                <Button  
+                                    icon="sap-icon://delete" 
+                                    type="Reject"
+                                    press=".onDelete" 
+                                    tooltip="Deletar" />
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </Page>
+    </App>
+</mvc:View>

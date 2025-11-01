@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Error Hub</title>
+    <script
+        id="sap-ui-bootstrap"
+        src="https://ui5.sap.com/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-libs="sap.m"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-resourceroots='{"errorhub.ui":"./"}'>
+    </script>
+    <script>
+        sap.ui.getCore().attachInit(function(){
+            sap.ui.require(["sap/ui/core/mvc/XMLView","sap/ui/model/odata/v4/ODataModel"],function(XMLView,ODataModel){
+                var oModel=new ODataModel({serviceUrl:"/odata/v4/error/",synchronizationMode:"None",operationMode:"Server"});
+                XMLView.create({viewName:"errorhub.ui.view.Main",id:"mainView"}).then(function(oView){oView.setModel(oModel);oView.placeAt("content");});
+            });
+        });
+    </script>
+</head>
+<body class="sapUiBody">
+    <div id="content"></div>
+</body>
+</html>

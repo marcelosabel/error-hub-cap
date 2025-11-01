@@ -1,0 +1,20 @@
+{
+  "xsappname": "error-hub-cap",
+  "tenant-mode": "shared",
+  "scopes": [
+    { "name": "$XSAPPNAME.ErrorViewer", "description": "Visualizar erros" },
+    { "name": "$XSAPPNAME.ErrorAdmin", "description": "Administrar e dar retry" }
+  ],
+  "role-templates": [
+    {
+      "name": "ErrorViewer",
+      "description": "Pode visualizar erros",
+      "scope-references": ["$XSAPPNAME.ErrorViewer"]
+    },
+    {
+      "name": "ErrorAdmin",
+      "description": "Pode executar retry",
+      "scope-references": ["$XSAPPNAME.ErrorAdmin"]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "error-hub-cap",
+  "version": "1.0.0",
+  "description": "CAP project for logging integration errors",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4.1.2",
+    "@sap-cloud-sdk/http-client": "^4.1.2",
+    "@sap/cds": "^9",
+    "express": "^4",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "@ui5/cli": "^4.0.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "start-ui5": "ui5 serve --config app/ui5.yaml"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "database": "error-hub.db"
+        }
+      }
+    }
+  }
+}

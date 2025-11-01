@@ -1,0 +1,7 @@
+---
+applications:
+  - name: error-hub-cap
+    memory: 512M
+    buildpacks:
+      - nodejs_buildpack
+    command: npm start
